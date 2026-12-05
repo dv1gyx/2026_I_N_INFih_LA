@@ -1,4 +1,4 @@
-TAG=$(USERNAME)/hello-world-printer
+TAG=$(USERNAME)/hello-world-printer:$(TAGNAME)
 
 deps:
 	pip install -r requirements.txt; \
@@ -24,7 +24,8 @@ docker_run: docker_build
 		-d hello-world-printer
 
 docker_push: docker_build
-	@docker login --username $(USERNAME) --password $${DOCKER_PASSWORD}; \
+	@set -e; \
+	trap 'docker logout' EXIT; \
+	echo "$${DOCKER_PASSWORD}" | docker login --username $(USERNAME) --password-stdin; \
 	docker tag hello-world-printer $(TAG); \
-	docker push $(TAG); \
-	docker logout;
+	docker push $(TAG)
