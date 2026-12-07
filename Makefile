@@ -14,6 +14,9 @@ run:
 test:
 	PYTHONPATH=. pytest --verbose -s
 
+test_smoke:
+	curl -s -o /dev/null -w "%{http_code}\n" --fail 127.0.0.1:5000
+
 docker_build:
 	docker build -t hello-world-printer .
 
