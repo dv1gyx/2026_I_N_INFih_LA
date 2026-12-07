@@ -27,3 +27,8 @@ class FlaskrTestCase(unittest.TestCase):
         self.assertEqual("greetings", root.tag)
         self.assertEqual(moje_imie, root.find("name").text)
         self.assertEqual(msg, root.find("msg").text)
+
+    def test_msg_with_custom_name(self):
+        rv = self.app.get('/?name=apolonia&output=json')
+        data = json.loads(rv.data.decode('utf-8'))
+        self.assertEqual({"imie": "apolonia", "msg": msg}, data)
